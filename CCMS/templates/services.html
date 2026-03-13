@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Cafe Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+    
+</head>
+<body>
+    <header>
+        <h1>Cyber Cafe </h1>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('services') }}">services</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('contact_us') }}">Contact Us</a></li>
+                <li><a href="{{ url_for('view_status') }}">View Status</a></li>
+                <li><a href="{{ url_for('adminlogin') }}">AdminLogin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h2>Welcome to Our Cyber Cafe</h2>
+            <p>Efficient management for an enhanced experience</p>
+            <a href="{{ url_for('services') }}" class="btn">Explore Services</a>
+        </div>
+    </section>
+
+    <section class="content" id="services">
+        <h2>Our Services</h2>
+        <p>We offer a variety of services to make your experience at our cyber cafe comfortable and enjoyable.</p>
+        <div class="service-container">
+            <div class="service-box">
+                <h3>Internet Browsing</h3>
+                <p>High-speed internet access for browsing, social media, and online work.</p>
+            </div>
+            <div class="service-box">
+                <h3>Printing & Scanning</h3>
+                <p>We provide high-quality printing, scanning, and photocopying services.</p>
+            </div>
+            <div class="service-box">
+                <h3>Gaming</h3>
+                <p>Enjoy a variety of popular multiplayer and single-player games.</p>
+            </div>
+            <div class="service-box">
+                <h3>Software Installation</h3>
+                <p>We offer installation services for various software, including office applications.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-left">
+            <h2>About Us</h2>
+            <p>Welcome to our Cyber Cafe Management System! We offer a seamless platform to manage your cyber cafe's operations.</p>
+        </div>
+        <div class="footer-center">
+            <h2>Contact</h2>
+            <p>Phone: +91 7249584371</p>
+            <p>Email: <a href="mailto:cybercafe@gmail.com">cybercafe@gmail.com</a></p>
+        </div>
+        <div class="footer-right">
+            <h2>Cyber Cafe</h2>
+            <p><a href="{{ url_for('home') }}">Home</a> | <a href="{{ url_for('about') }}">About</a> | <a href="{{ url_for('contact_us') }}">Contact</a></p>
+            <p>&copy; 2025 Cyber Cafe Management. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.querySelector('nav ul');
+            nav.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

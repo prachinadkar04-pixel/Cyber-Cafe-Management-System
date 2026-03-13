@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Computer - Cyber Cafe Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+    <style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    background-color: white;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    font-size: 24px;
+    color: #333;
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    font-weight: bold;
+    color: #555;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+input[type="text"]:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+/* Button Styles */
+.btn {
+    padding: 10px 15px;
+    font-size: 16px;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-success {
+    background-color: #2ecc71;
+}
+
+.btn-success:hover {
+    background-color: #27ae60;
+}
+
+.btn-secondary {
+    background-color: #7f8c8d;
+    text-align: center;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.btn-secondary:hover {
+    background-color: #95a5a6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    input[type="text"] {
+        font-size: 14px;
+    }
+
+    .btn {
+        font-size: 14px;
+    }
+}
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px; /* Adds spacing between buttons */
+    margin-top: 10px;
+}
+
+.button-group .btn {
+    flex: 1; /* Makes both buttons equal width */
+    text-align: center;
+    padding: 10px 15px;
+    font-size: 16px;
+}
+
+    </style>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Cyber Cafe Admin</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li>
+                        <a href="{{ url_for('dashboard') }}">Computers <i class="fas fa-angle-down right"></i></a>
+                        <ul class="dropdown">
+                            <li><a href="{{ url_for('addcomputer') }}">Add Computer</a></li>
+                            <li><a href="{{ url_for('managecomputer') }}">Manage Computer</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li><a href="{{ url_for('view_users') }}">user</a></li>
+                   
+                    <li><a href="{{ url_for('view_Bookings') }}">Bookings</a></li>
+                    <li><a href="{{ url_for('view_feedback') }}">Feedback</a></li>
+                    <li><a href="{{ url_for('logout') }}">Log Out</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Welcome, Admin</h1>
+            </header>
+
+            <div class="container">
+                <h1>Edit Computer</h1>
+                <br>
+                <form action="{{ url_for('editcomputer', computer_id=computer.id) }}" method="POST">
+                    <label for="name">Computer Name:</label>
+                    <input type="text" id="name" name="name" value="{{ computer.name }}" required>
+        <br>
+                    <label for="ip_address">IP Address:</label>
+                    <input type="text" id="ip_address" name="ip_address" value="{{ computer.ip_address }}" required>
+        <br>
+                    <label for="location">Location:</label>
+                    <input type="text" id="location" name="location" value="{{ computer.location }}" required>
+        <br>
+        <div class="button-group">
+                    <button type="submit" class="btn btn-success">Update Computer</button>
+                    <a href="{{ url_for('managecomputer') }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+</body>
+</html>

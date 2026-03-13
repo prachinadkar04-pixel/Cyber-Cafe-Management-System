@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Cafe Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+
+</head>
+
+<body>
+    <style>
+        header {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+header nav ul {
+    display: flex;
+    list-style: none;
+}
+
+header nav ul li {
+    margin: 0 1rem;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+}
+
+header .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+header .hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    margin: 3px 0;
+}
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+
+        .col-lg-7 img {
+            border-radius: 8px;
+        }
+
+        .col-lg-5 {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color:white;
+        }
+
+        h1 b {
+            color: #ff6600;
+        }
+
+        .content {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .content p {
+            font-size: 23px;
+            font-style: italic;
+            color: #333;
+            line-height: 1.6;
+        }
+    </style>
+    <header>
+        <h1> Cyber Cafe </h1>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('services') }}">services</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('contact_us') }}">Contact Us</a></li>
+                <li><a href="{{ url_for('view_status') }}">View Status</a></li>
+                <li><a href="{{ url_for('adminlogin') }}">AdminLogin</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h2>Welcome to Our Cyber Cafe</h2>
+            <p>Efficient management for an enhanced experience</p>
+            <a href="{{ url_for('services') }}" class="btn">Explore Services</a>
+        </div>
+    </section>
+    <div class="row gx-4 gx-lg-5 align-items-center my-5" style="margin-left: 5px;">
+        <div class="col-lg-7"><img class="img-fluid rounded mb-4 mb-lg-0" src="static/img/image2.jpg" alt="..." /></div>
+        <div class="col-lg-5" style="margin-left: 20px;">
+            <h1 class="font-weight-light"><b>Welcome to Cyber Cafe Management
+
+                </b></h1><br>
+
+            <p> “A Cyber Cafe Management System to help you manage customers, track usage, and ensure smooth
+                operations.” manage your cyber cafe efficiently with our simple and easy-to-use platform.</p>
+            <a href="{{ url_for('services') }}" class="btn" style="width: 200px; height: 30px; text-align: center; margin-left: 230px; margin-top: 30px;"> Explore Our Services </a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-left">
+            <h2>About Us</h2>
+            <p>Welcome to our Cyber Cafe Management System! We offer a seamless platform to manage your cyber cafe's
+                operations.</p>
+        </div>
+        <div class="footer-center">
+            <h2>Contact</h2>
+            <p>Phone: +91 7249584371</p>
+            <p>Email: <a href="mailto:cybercafe@gmail.com">cybercafe@gmail.com</a></p>
+        </div>
+        <div class="footer-right">
+            <h2>Cyber Cafe</h2>
+            <p><a href="{{ url_for('home') }}">Home</a> | <a href="{{ url_for('about') }}">About</a> | <a
+                    href="{{ url_for('contact_us') }}">Contact</a></p>
+            <p>&copy; 2025 Cyber Cafe Management. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.querySelector('nav ul');
+            nav.classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>

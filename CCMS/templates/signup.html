@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Cafe Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+        <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body>
+    <style>
+     * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #343a40;
+    --light-gray: #f8f9fa;
+    --font-family: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--light-gray);
+}
+
+header {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+header nav ul {
+    display: flex;
+    list-style: none;
+}
+
+header nav ul li {
+    margin: 0 1rem;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+}
+
+header .hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+header .hamburger span {
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    margin: 3px 0;
+}
+
+.wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 140px);
+    padding: 2rem;
+    background-image: url("../Images/bg.png");
+    background-size: cover;
+    background-position: center;
+}
+
+
+.container li a{
+    text-decoration: none;
+    font-size: 100px;
+    color: #fff;
+    font-family: sans-serif;
+}
+.container ul li button{
+    font-size: 20px;
+    color:rgb(250, 248, 248);
+    outline:none;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family:  sans-serif;
+}
+
+nav ul li button:hover{
+    color: green;
+}
+
+nav ul li a:hover{
+    color: green;
+}
+
+a{
+    text-decoration: none;
+    color:blue;
+    font-size: 20px;
+} 
+.signup{
+    width: 360px;
+    height: 490px;
+    margin: auto;
+    background: transparent;
+    border-radius: 15px;
+    backdrop-filter: blur(20px);
+}
+
+.login{
+    width: 360px;
+    height: 320px;
+    margin: auto;
+    background: transparent;
+    border-radius: 15px;
+    backdrop-filter: blur(20px);
+}
+
+h1{
+    text-align: center;
+
+}
+h4{
+    text-align: center;
+}
+form{
+    width: 300px;
+    margin-left: 20px;
+}
+form label{
+    display: flex;
+    margin-top: 20px;
+    font-size: 18px;
+}
+form input{
+    width: 100%;
+    padding: 7px;
+    border: none;
+    border: 1px solid gray;
+    border-radius: 6px;
+    outline: none;
+}
+
+input[type="submit"]{
+    width: 320px;
+    height: 35px;
+    margin-top: 20px;
+    border: none;
+    background: rgb(13, 211, 247);
+
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover{
+    color: white;
+    background-color: #ff7200;   
+
+}
+
+p{
+    text-align: center;
+    padding-top: 1px;
+    font-size: 15px;
+    color: black;
+}  
+    </style>
+    <header>
+        <h1>Cyber Cafe </h1>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('services') }}">services</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('contact_us') }}">Contact Us</a></li>
+                <li><a href="{{ url_for('view_status') }}">View Status</a></li>
+                <li><a href="{{ url_for('adminlogin') }}">AdminLogin</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="wrapper">
+        <div class="form-container">
+            
+            <h1>Sign Up</h1>
+        <form method="POST" action="{{ url_for('signup') }}">
+
+            <label>First Name</label>
+            <input type="text" name="fname" required>
+            <label>Last Name</label>
+            <input type="text" name="lname" required>
+            <label>Email</label>
+            <input type="email" name="email" required>
+            <label>Password</label>
+            <input type="password" name="pass" required>
+            <input type="submit" value="Submit">
+        </form>
+        <p>Already have an account? <a href="login">Login here</a></p>
+        
+            
+        </div>
+    </section>
+    <footer>
+        <div class="footer-left">
+            <h2>About Us</h2>
+            <p>Welcome to our Cyber Cafe Management System! We offer a seamless platform to manage your cyber cafe's operations.</p>
+        </div>
+        <div class="footer-center">
+            <h2>Contact</h2>
+            <p>Phone: +91 7249584371</p>
+            <p>Email: <a href="mailto:cybercafe@gmail.com">cybercafe@gmail.com</a></p>
+        </div>
+        <div class="footer-right">
+            <h2>Cyber Cafe</h2>
+            <p><a href="{{ url_for('home') }}">Home</a> | <a href="{{ url_for('about') }}">About</a> | <a href="{{ url_for('contact_us') }}">Contact</a></p>
+            <p>&copy; 2025 Cyber Cafe Management. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const nav = document.querySelector('nav ul');
+            nav.classList.toggle('active');
+        }
+    </script>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelector("form").addEventListener("submit", function (event) {
+            let fname = document.querySelector("input[name='fname']").value.trim();
+            let lname = document.querySelector("input[name='lname']").value.trim();
+            let email = document.querySelector("input[name='email']").value.trim();
+            let password = document.querySelector("input[name='pass']").value.trim();
+            let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            let errors = [];
+
+            if (fname.length < 2) {
+                errors.push("First name must be at least 2 characters long.");
+            }
+            if (lname.length < 2) {
+                errors.push("Last name must be at least 2 characters long.");
+            }
+            if (!emailPattern.test(email)) {
+                errors.push("Invalid email format.");
+            }
+            if (password.length < 6) {
+                errors.push("Password must be at least 6 characters long.");
+            }
+
+            if (errors.length > 0) {
+                alert(errors.join("\n"));
+                event.preventDefault();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
